@@ -684,7 +684,7 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
 <!-- מונה צפיות: סופר כל כניסה לאתר, לפי חודש, לפי שנה ובסך הכול, ומציג את המספר השנתי מתחת לתפריט. בלי עוגיות. -->
 <script>
 (function () {
-  if (location.hostname !== 'amityaco.github.io') return;
+  if (['amityaco.github.io', 'amityaco.com', 'www.amityaco.com'].indexOf(location.hostname) === -1) return;
   var base = 'https://abacus.jasoncameron.dev/hit/usmle-guide-amityaco/';
   var month = new Date().toISOString().slice(0, 7), year = month.slice(0, 4);
   [month, 'total'].forEach(function (key) {
