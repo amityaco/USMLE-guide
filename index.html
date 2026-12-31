@@ -92,6 +92,7 @@ b { font-weight: 700; color: var(--hema-ink); }
 #toc a.active { color: var(--hema-ink); font-weight: 700; border-inline-start-color: var(--eosin); }
 #toc li[hidden] { display: none; }
 .fold { margin-top: 1.25rem; display: flex; gap: 1.25rem; padding-inline: .8rem; }
+.views { margin: 1.25rem 0 0; padding-inline: .8rem; font-size: .85rem; color: var(--ink2); }
 button.link {
   appearance: none; background: none; border: 0; padding: 0; font: inherit; cursor: pointer;
   color: var(--hema); text-decoration: underline; text-underline-offset: 3px;
@@ -320,6 +321,7 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
         <button type="button" class="link" id="open-all">פתיחת הכול</button>
         <button type="button" class="link" id="close-all">סגירת הכול</button>
       </div>
+      <p class="views" id="views" hidden></p>
     </div>
   </aside>
   <main class="main" id="main">
@@ -676,15 +678,24 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
 })();
 
 </script>
-<!-- מונה צפיות: סופר כל כניסה לאתר, לפי חודש ובסך הכול. בלי עוגיות. -->
+<!-- מונה צפיות: סופר כל כניסה לאתר, לפי חודש, לפי שנה ובסך הכול, ומציג את המספר השנתי מתחת לתפריט. בלי עוגיות. -->
 <script>
 (function () {
   if (location.hostname !== 'amityaco.github.io') return;
   var base = 'https://abacus.jasoncameron.dev/hit/usmle-guide-amityaco/';
-  var month = new Date().toISOString().slice(0, 7);
+  var month = new Date().toISOString().slice(0, 7), year = month.slice(0, 4);
   [month, 'total'].forEach(function (key) {
     fetch(base + key, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(function () {});
   });
+  fetch(base + year, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+    .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+    .then(function (data) {
+      if (typeof data.value !== 'number') return;
+      var el = document.getElementById('views');
+      el.textContent = 'צפו באתר זה השנה: ' + (data.value === 1 ? 'פעם אחת' : data.value.toLocaleString('en-US') + ' פעמים');
+      el.hidden = false;
+    })
+    .catch(function () {});
 })();
 </script>
 </body>
