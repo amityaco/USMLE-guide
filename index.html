@@ -676,5 +676,16 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
 })();
 
 </script>
+<!-- מונה צפיות: סופר כל כניסה לאתר, לפי חודש ובסך הכול. בלי עוגיות. -->
+<script>
+(function () {
+  if (location.hostname !== 'amityaco.github.io') return;
+  var base = 'https://abacus.jasoncameron.dev/hit/usmle-guide-amityaco/';
+  var month = new Date().toISOString().slice(0, 7);
+  [month, 'total'].forEach(function (key) {
+    fetch(base + key, { mode: 'no-cors', credentials: 'omit', referrerPolicy: 'no-referrer', keepalive: true }).catch(function () {});
+  });
+})();
+</script>
 </body>
 </html>
