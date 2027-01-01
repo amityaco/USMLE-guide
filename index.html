@@ -226,14 +226,25 @@ input[type="range"] { width: 100%; margin: .5rem 0 .3rem; accent-color: var(--he
 .readout { margin: .7rem 0 0; font-weight: 500; min-height: 1.7em; }
 
 .calc .items { list-style: none; margin: 0; padding: 0; }
-.calc .items li { margin: 0; padding: 0; border-top: 1px solid var(--rule); }
-.calc label {
-  display: grid; grid-template-columns: auto 1fr auto; gap: .9rem; align-items: baseline;
-  padding: .75rem 0; cursor: pointer;
+.calc .items li {
+  margin: 0; padding: .6rem 0; border-top: 1px solid var(--rule); line-height: 1.5;
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto 5.2rem; column-gap: .8rem; align-items: center;
 }
-.calc input[type="checkbox"], .done input { width: 1.15rem; height: 1.15rem; accent-color: var(--hema); transform: translateY(.18rem); }
-.calc .what small { display: block; font-size: .85rem; color: var(--ink2); }
-.calc .amt { font-weight: 700; font-variant-numeric: tabular-nums; }
+.calc .items label { cursor: pointer; font-weight: 500; grid-column: 2; }
+.calc .items small { grid-column: 2 / 4; font-size: .85rem; color: var(--ink2); }
+.calc select, .calc .own {
+  width: 8.2rem; padding: .3rem .5rem; font: inherit; font-size: .95rem; color: var(--ink);
+  background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r);
+}
+.calc .grp { display: flex; justify-content: space-between; align-items: baseline; margin: 1.9rem 0 .5rem; }
+.calc .grp:first-child { margin-top: 0; }
+.calc .grp h3 { margin: 0; }
+.calc .sub { color: var(--ink2); font-variant-numeric: tabular-nums; }
+.calc .total { position: sticky; bottom: 0; background: var(--wash); padding-bottom: .5rem; }
+#cost-reset { margin-top: .8rem; }
+.calc input[type="checkbox"], .done input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--hema); }
+.done input { transform: translateY(.18rem); }
+.calc .amt { grid-column: 4; text-align: left; font-weight: 700; font-variant-numeric: tabular-nums; }
 .total { display: flex; justify-content: space-between; align-items: baseline; margin-top: .25rem; padding-top: .9rem; border-top: 2px solid var(--hema); font-weight: 700; }
 .total output { font: 900 2.2rem/1.1 var(--serif); color: var(--hema-ink); font-variant-numeric: tabular-nums; direction: ltr; unicode-bidi: isolate; }
 
@@ -291,6 +302,10 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
   .stages { grid-template-columns: 1fr; gap: .9rem; }
   .tool { padding: 1rem 1rem 1.2rem; }
   .blocks { grid-template-columns: repeat(7, 1fr); }
+  .calc .items li { grid-template-columns: auto minmax(0, 1fr) auto 4.3rem; column-gap: .55rem; }
+  .calc .items small { grid-column: 2 / -1; }
+  .calc select, .calc .own { width: 6.6rem; padding-inline: .3rem; }
+  .calc .amt { font-size: .95rem; }
   ol.steps > li { padding-right: 2.2rem; }
 }
 
@@ -336,7 +351,7 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
         <input type="search" id="q" placeholder="חיפוש במדריך" aria-label="חיפוש במדריך" autocomplete="off">
         <p id="q-status" role="status"></p>
       </div>
-      <nav aria-label="תוכן עניינים"><ul id="toc"><li><a href="#tests">על המבחנים: Step 1 מול Step 2</a></li><li><a href="#structure">מבנה הבחינה</a></li><li><a href="#results">תוצאות</a></li><li><a href="#content">תוכן המבחן ב-Step 1</a></li><li><a href="#timeline">לוחות זמנים ומבנה הלמידה</a></li><li><a href="#sources">מקורות לימוד ועזרים עיקריים</a></li><li><a href="#qbank">AMBOSS או UWorld?</a></li><li><a href="#dedicated">איך נראתה הלמידה ב-Dedicated?</a></li><li><a href="#sims">סימולציות שעשיתי</a></li><li><a href="#skip">על מה אפשר לוותר</a></li><li><a href="#register">איך נרשמים בפועל</a></li><li><a href="#logistics">לוגיסטיקה ליום המבחן</a></li></ul></nav>
+      <nav aria-label="תוכן עניינים"><ul id="toc"><li><a href="#tests">על המבחנים: Step 1 מול Step 2</a></li><li><a href="#structure">מבנה הבחינה</a></li><li><a href="#results">תוצאות</a></li><li><a href="#content">תוכן המבחן ב-Step 1</a></li><li><a href="#timeline">לוחות זמנים ומבנה הלמידה</a></li><li><a href="#sources">מקורות לימוד ועזרים עיקריים</a></li><li><a href="#qbank">AMBOSS או UWorld?</a></li><li><a href="#dedicated">איך נראתה הלמידה ב-Dedicated?</a></li><li><a href="#sims">סימולציות שעשיתי</a></li><li><a href="#skip">על מה אפשר לוותר</a></li><li><a href="#register">איך נרשמים בפועל</a></li><li><a href="#costs">סיכום עלויות</a></li><li><a href="#logistics">לוגיסטיקה ליום המבחן</a></li></ul></nav>
       <div class="fold js-only">
         <button type="button" class="link" id="open-all">פתיחת הכול</button>
         <button type="button" class="link" id="close-all">סגירת הכול</button>
@@ -469,19 +484,50 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
 <li><b>FSMB:</b> מכאן סיימתם עם ECFMG לבינתיים, ועוברים לאתר אחר – FSMB: <a href="https://usmle.fsmb.org/" rel="noopener" target="_blank">usmle.fsmb.org</a>. מגיעים לכאן רק אחרי שסיימתם את כל התהליך ב-ECFMG. נרשמים ל-FSMB, ופה צריך לבחור "רבעון" (פרק זמן של 3 חודשים) שרק במהלכו אפשר להירשם <b>על בסיס מקום פנוי בלבד</b> ב-Prometric (מרכז הבחינות שלהם ברמת גן; בכל העולם זה נקרא Prometric, וגם בישראל). זה החלק הכי יקר, והוא משולם לכל Step בנפרד: לפי האתר הרשמי <span class="p">$695</span> דמי בחינה ועוד <span class="p">$210</span> תוספת לבחינה מחוץ לארה"ב ולקנדה (ישראל נכללת באזור Europe), בסך הכול <span class="p">$905</span>. אצלי זה יצא בערך <span class="p">$1,000</span>.<label class="done"><input data-i="3" type="checkbox"/><span>סימון כבוצע</span></label></li>
 <li><b>אישור מהפקולטה על הפרטים שלכם:</b> אחרי שנרשמתם ב-FSMB למבחן עצמו, המערכת של ECFMG שולחת לפקולטה ישירות בקשה לאשר אתכם ואת הפרטים שלכם. הבקשה מגיעה לפקולטה לאישור, ורק אחרי האישור מונפק ה-Scheduling permit.<label class="done"><input data-i="4" type="checkbox"/><span>סימון כבוצע</span></label></li>
 <li><b>Scheduling permit ו-Prometric:</b> קיבלתם את ה-Scheduling permit מ-FSMB – מעולה, אתם יכולים להיכנס לאתר של Prometric ולהתחיל לחפש ברמת גן (Ramat Gan) אם יש מקומות פנויים. אני הצלחתי להירשם למועד שרציתי (אוקטובר) רק 3-4 חודשים לפני – הם לא פתחו מועדים עד הפרק זמן הזה. בערים אחרות בעולם (כמו אתונה) ראיתי שתאריכים עתידיים פתוחים יותר זמן מראש; לא ברור לי אם זה ככה תמיד רק בישראל או מה, אבל צריך לשים לב לזה <b>ולרענן כל יום</b>, כי התאריכים שרציתם יכולים להיגמר אם זה מבוקש.<label class="done"><input data-i="5" type="checkbox"/><span>סימון כבוצע</span></label></li>
-</ol><div class="tool calc" id="cost-calc">
-<h3>סיכום עלויות (בדולרים, נכון לנובמבר 2026)</h3>
-<p class="hint">סמנו מה רלוונטי אליכם, והסכום מתעדכן.</p>
-<ul class="items"><li><label><input checked="" data-amt="110" type="checkbox"/><span class="what">חשבון MyIntealth ואימות זהות (כולל הנוטריון בזום)<small>ECFMG</small></span><span class="amt p">$110</span></label></li><li><label><input checked="" data-amt="580" type="checkbox"/><span class="what">Application for ECFMG Certification (פתיחת תיק ההרשמה)<small>ECFMG</small></span><span class="amt p">$580</span></label></li><li><label><input checked="" data-amt="695" type="checkbox"/><span class="what">דמי בחינה ל-Step 1<small>FSMB</small></span><span class="amt p">$695</span></label></li><li><label><input checked="" data-amt="210" type="checkbox"/><span class="what">תוספת בחינה מחוץ לארה"ב ולקנדה (Step 1)<small>FSMB</small></span><span class="amt p">$210</span></label></li><li><label><input data-amt="220" type="checkbox"/><span class="what">אימות מסמכים (דיפלומה וגיליון ציונים)<small>ECFMG. בטכניון לא צריך את זה</small></span><span class="amt p">$220</span></label></li><li><label><input data-amt="70" type="checkbox"/><span class="what">הארכת תקופת הזכאות (פעם אחת, שלושה חודשים רצופים)<small>FSMB</small></span><span class="amt p">$70</span></label></li></ul>
+</ol><p>כל הסכומים, כולל חומרי הלימוד, מרוכזים ב<a href="#costs">סיכום העלויות</a>.</p></div></details></section>
+<section class="sec" id="costs"><details open><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1" /><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4" /></svg><h2>סיכום עלויות</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body"><p>סמנו מה רלוונטי אליכם ובחרו לכמה זמן, והסכום מתעדכן. המחירים בדולרים. ארבע השורות שמסומנות מראש הן המינימום כדי לגשת ל-Step 1: <span class="p">$1,595</span>.</p>
+<div class="tool calc" id="cost-calc">
+<div class="grp"><h3>הרשמה לבחינה</h3><span class="sub p"></span></div>
+<ul class="items">
+<li><input type="checkbox" id="c1" data-amt="110" checked><label for="c1">חשבון MyIntealth</label><span class="amt p">$110</span><small>ECFMG. כולל אימות זהות והנוטריון בזום</small></li>
+<li><input type="checkbox" id="c2" data-amt="580" checked><label for="c2">פתיחת תיק הרשמה</label><span class="amt p">$580</span><small>ECFMG (Application for ECFMG Certification)</small></li>
+<li><input type="checkbox" id="c3" data-amt="695" checked><label for="c3">דמי בחינה ל-Step 1</label><span class="amt p">$695</span><small>FSMB</small></li>
+<li><input type="checkbox" id="c4" data-amt="210" checked><label for="c4">תוספת אזורית</label><span class="amt p">$210</span><small>FSMB. לבחינה מחוץ לארה"ב ולקנדה</small></li>
+<li><input type="checkbox" id="c5" data-amt="220"><label for="c5">אימות מסמכים</label><span class="amt p">$220</span><small>ECFMG. דיפלומה וגיליון ציונים, <b>בטכניון לא צריך את זה</b></small></li>
+<li><input type="checkbox" id="c6" data-amt="70"><label for="c6">הארכת תקופת הזכאות</label><span class="amt p">$70</span><small>FSMB. פעם אחת, שלושה חודשים רצופים</small></li>
+<li><input type="checkbox" id="c7" data-amt="100"><label for="c7">שינוי מועד הבחינה</label><select aria-label="כמה זמן לפני: שינוי מועד הבחינה"><option value="35">31-45 ימים</option><option value="100" selected>6-30 ימים</option><option value="158">עד 5 ימים</option></select><span class="amt p">$100</span><small>Prometric. לפי מספר הימים שנשארו, ובחינם מ-46 ימים ומעלה</small></li>
+</ul>
+<div class="grp"><h3>מאגרי שאלות וחומרי לימוד</h3><span class="sub p"></span></div>
+<ul class="items">
+<li><input type="checkbox" id="c8" data-amt="448"><label for="c8">AMBOSS</label><select aria-label="משך: AMBOSS"><option value="448" selected>שנה</option><option value="679">שנתיים</option><option value="1199">עד סוף PGY-1</option></select><span class="amt p">$448</span><small>ספרייה ושאלות ללא הגבלה. חבילת השנתיים היא ל-IMG</small></li>
+<li><input type="checkbox" id="c9" data-amt="579"><label for="c9">UWorld</label><select aria-label="משך: UWorld"><option value="459">90 יום</option><option value="519">180 יום</option><option value="579" selected>360 יום</option><option value="749">730 יום</option></select><span class="amt p">$579</span><small>QBank ל-Step 1, כולל הערכות עצמיות</small></li>
+<li><input type="checkbox" id="c10" data-amt="66"><label for="c10">AnKing</label><select aria-label="משך: AnKing"><option value="6">חודש</option><option value="36">חצי שנה</option><option value="66" selected>שנה</option></select><span class="amt p">$66</span><small>מנוי AnkiHub, שכולל את ה-Step Deck</small></li>
+<li><input type="checkbox" id="c11" data-amt="24.99"><label for="c11">אפליקציית Anki לאייפון</label><span class="amt p">$24.99</span><small>תשלום חד-פעמי. במחשב ובאנדרואיד זה בחינם</small></li>
+<li><input type="checkbox" id="c12" data-amt="65"><label for="c12">ספר First Aid</label><span class="amt p">$65</span><small>מהדורת 2026, מחיר קטלוגי</small></li>
+<li><input type="checkbox" id="c13" data-amt="99.95"><label for="c13">Pathoma</label><select aria-label="משך: Pathoma"><option value="84.95">3 חודשים</option><option value="99.95" selected>שנה</option><option value="119.95">21 חודשים</option></select><span class="amt p">$99.95</span><small>כולל את הספר המודפס</small></li>
+<li><input type="checkbox" id="c14" data-amt="449.99"><label for="c14">Sketchy</label><select aria-label="משך: Sketchy"><option value="349.99">חצי שנה</option><option value="449.99" selected>שנה</option><option value="649.99">שנתיים</option></select><span class="amt p">$449.99</span><small>Medical All Access</small></li>
+<li><input type="checkbox" id="c15" data-amt="249"><label for="c15">Boards &amp; Beyond</label><select aria-label="משך: Boards &amp; Beyond"><option value="199">חצי שנה</option><option value="249" selected>שנה</option><option value="399">שנתיים</option></select><span class="amt p">$249</span><small>Step 1. מחיר מאתרי השוואה, כדאי לוודא</small></li>
+</ul>
+<div class="grp"><h3>סימולציות ויום המבחן</h3><span class="sub p"></span></div>
+<ul class="items">
+<li><input type="checkbox" id="c16" data-amt="186"><label for="c16">טפסי NBME</label><select aria-label="כמות: טפסי NBME"><option value="62">טופס אחד</option><option value="124">2 טפסים</option><option value="186" selected>3 טפסים</option><option value="248">4 טפסים</option><option value="310">5 טפסים</option><option value="372">6 טפסים</option><option value="434">7 טפסים</option><option value="496">8 טפסים</option></select><span class="amt p">$186</span><small><span class="p">$62</span> לטופס</small></li>
+<li><input type="checkbox" id="c17" data-amt="49.99"><label for="c17">הערכה עצמית של AMBOSS</label><span class="amt p">$49.99</span><small>כלולה בחבילת השנתיים וב-Student Life</small></li>
+<li><input type="checkbox" id="c18" data-amt="50"><label for="c18">הערכה עצמית של UWorld</label><select aria-label="כמות: הערכה עצמית של UWorld"><option value="50" selected>טופס אחד</option><option value="120">3 טפסים</option></select><span class="amt p">$50</span><small>טפסים נוספים, מעבר למה שכלול במנוי</small></li>
+<li><input type="checkbox" id="c19" data-amt="155"><label for="c19">יום סימולציה ב-Prometric</label><span class="amt p">$155</span><small>תעריף מחוץ לארה"ב ולקנדה. ה-Free 120 עצמו בחינם באתר USMLE</small></li>
+<li><input type="checkbox" id="c-own" data-amt="0"><label for="c-own">הוצאה משלכם</label><input class="own" type="number" min="0" step="1" inputmode="numeric" placeholder="סכום ב-$" aria-label="סכום ההוצאה בדולרים"><span class="amt p">$0</span><small>למשל לינה ליד מרכז הבחינות, נסיעות או ספרים נוספים</small></li>
+</ul>
+<div class="grp"><h3>בהמשך הדרך, אחרי Step 1</h3><span class="sub p"></span></div>
+<ul class="items">
+<li><input type="checkbox" id="c20" data-amt="930"><label for="c20">בחינת Step 2 CK</label><span class="amt p">$930</span><small>דמי בחינה <span class="p">$695</span> ותוספת אזורית <span class="p">$235</span></small></li>
+<li><input type="checkbox" id="c21" data-amt="945"><label for="c21">בקשה ל-Pathway</label><span class="amt p">$945</span><small>ECFMG. לא כולל את מבחן האנגלית OET, שמשולם בנפרד</small></li>
+<li><input type="checkbox" id="c22" data-amt="955"><label for="c22">בחינת Step 3</label><span class="amt p">$955</span><small>רק בארה"ב, בלי תוספת אזורית</small></li>
+</ul>
 <div class="total"><span>סה"כ</span><output aria-live="polite" id="cost-total">$1,595</output></div>
-<p class="note">ארבע השורות הראשונות הן המינימום כדי להגיע לבחינת Step 1: <span class="p">$1,595</span>.</p>
-</div><h3>עלויות שעשויות להתווסף</h3><ul>
-<li><b>אימות מסמכים:</b> <span class="p">$220</span> בסך הכול – <span class="p">$110</span> לדיפלומה ועוד <span class="p">$110</span> לגיליון הציונים. לפי ECFMG זה משולם בעת השלמת הבקשה לתעודת ECFMG. כדאי לבדוק באתר אם זה חל עליכם כסטודנטים. <b>בטכניון לא צריך את זה</b>, כי הפקולטה משויכת למערכת האוטומטית שלהם. אם זה כן חל עליכם, הסכום הכולל עולה ל-<span class="p">$1,815</span>.</li>
-<li><b>הארכת תקופת הזכאות:</b> אפשר פעם אחת, בשלושה חודשים רצופים: <span class="p">$70</span>.</li>
-<li><b>שינוי מועד הבחינה ב-Prometric:</b> העלות תלויה בכמה זמן מראש משנים. כדאי לבדוק את טבלת Rescheduling Fees לפני שמזיזים.</li>
+<button class="link js-only" id="cost-reset" type="button">איפוס הבחירות</button>
+</div><ul>
+<li><b>לא צריך הכול:</b> רוב האנשים בוחרים מאגר שאלות אחד, AMBOSS או UWorld. ההשוואה המלאה נמצאת ב<a href="#qbank">סעיף על המאגרים</a>.</li>
 <li><b>תשלום:</b> ב-FSMB אפשר לשלם רק בכרטיס Visa, MasterCard או American Express, והתשלום לא מוחזר ולא ניתן להעברה.</li>
-<li><b>בהמשך הדרך (לא קשור להרשמה ל-Step 1):</b> לבחינת Step 2 יש דמי בחינה של <span class="p">$695</span> ותוספת של <span class="p">$235</span>, בסך הכול <span class="p">$930</span>. Step 3 אפשר לעשות רק בארה"ב, ועולה <span class="p">$955</span> בלי תוספת אזורית. בקשה ל-Pathway של ECFMG עולה <span class="p">$945</span>.</li>
-</ul><p class="note">הסכומים לא כוללים עלויות הכנה (AMBOSS, AnKing, טפסי NBME וכו'). הם נלקחו מהאתרים הרשמיים של <a href="https://www.ecfmg.org/fees/" rel="noopener" target="_blank">ECFMG</a> ושל <a href="https://www.fsmb.org/usmle/" rel="noopener" target="_blank">FSMB</a>, ומתעדכנים מפעם לפעם – כדאי לוודא שם לפני התשלום.</p></div></details></section>
+</ul><p class="note">דמי ההרשמה והמחירים של UWorld ו-AMBOSS נכונים לנובמבר 2026, ושאר המחירים נבדקו בינואר 2027. מחירים משתנים, וכדאי לוודא לפני התשלום באתרים הרשמיים: <a href="https://www.ecfmg.org/fees/" rel="noopener" target="_blank">ECFMG</a>, <a href="https://www.fsmb.org/usmle/" rel="noopener" target="_blank">FSMB</a>, <a href="https://www.usmle.org/reschedule-exam" rel="noopener" target="_blank">שינוי מועד</a>, <a href="https://www.nbme.org/examinees/self-assessments/comprehensive-basic-science-self-assessment/" rel="noopener" target="_blank">NBME</a>, <a href="https://www.ankihub.net/" rel="noopener" target="_blank">AnkiHub</a>, <a href="https://www.pathoma.com/features-and-pricing" rel="noopener" target="_blank">Pathoma</a>, <a href="https://www.sketchy.com/pricing" rel="noopener" target="_blank">Sketchy</a>.</p></div></details></section>
 <section class="sec" id="logistics"><details open><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2z" /><path d="M8 10h8" /><path d="M8 18h8" /><path d="M8 22v-6a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v6" /><path d="M9 6V4a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2" /></svg><h2>לוגיסטיקה ליום המבחן</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body"><ul>
 <li><b>יום סימולציה (בחינת "דמה"):</b> מומלץ לקבוע יום כזה, שבו עושים את ה-Free 120 האחרון שיצא (ולכן לא מומלץ לעשות אותו בבית). ככה אפשר להבין איך מתנהלים מבחינת הפסקות, יציאה לשירותים (שזה הפסקה לכל דבר) ואיך אוכלים בחוץ וכו'. זה יהיה חצי בערך מהמבחן האמיתי, אז כדאי לקחת את זה בחשבון, וזה עולה כסף (Practice sessions בפרומטריק הם בתשלום).</li>
 <li><b>לינה ליד מרכז הבחינות:</b> ישנתי בלילה שלפני בכפר המכביה – צריך להגיע לפרומטריק ב-8:30 בבוקר וזה יום ארוך ומתיש, אז לישון קרוב חוסך נסיעות ועייפות מיותרת על הבוקר.</li>
@@ -528,6 +574,7 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
     closePanel();
   });
   if (location.hash) openSection(document.getElementById(location.hash.slice(1)));
+  window.addEventListener('hashchange', function () { openSection(document.getElementById(location.hash.slice(1))); });
 
   /* ---- scroll spy + reading progress ---------------------------------------- */
   var bar = $('.progress i'), ticking = false, lastId = null;
@@ -568,7 +615,7 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
       acceptNode: function (n) {
         if (!n.nodeValue.trim()) return NodeFilter.FILTER_REJECT;
         var p = n.parentNode;
-        if (p.closest && p.closest('script,style,mark,textarea,output,button')) return NodeFilter.FILTER_REJECT;
+        if (p.closest && p.closest('script,style,mark,textarea,output,button,select')) return NodeFilter.FILTER_REJECT;
         return NodeFilter.FILTER_ACCEPT;
       }
     });
@@ -651,13 +698,42 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
   /* ---- cost calculator -------------------------------------------------------- */
   var calc = $('#cost-calc');
   if (calc) {
-    var total = $('#cost-total');
-    var sum = function () {
-      var s = 0;
-      $$('input[type="checkbox"]', calc).forEach(function (c) { if (c.checked) s += +c.getAttribute('data-amt'); });
-      total.textContent = '$' + s.toLocaleString('en-US');
+    var total = $('#cost-total'), rows = $$('.items li', calc);
+    var money = function (v) {
+      v = Math.round(v * 100) / 100;
+      return '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
     };
-    calc.addEventListener('change', sum);
+    var sum = function () {
+      var all = 0;
+      $$('.items', calc).forEach(function (list) {
+        var s = 0;
+        $$('li', list).forEach(function (li) {
+          var c = $('input[type="checkbox"]', li), pick = $('select, .own', li);
+          var v = pick ? Math.max(0, +pick.value || 0) : +c.getAttribute('data-amt');
+          $('.amt', li).textContent = money(v);
+          if (c.checked) s += v;
+        });
+        $('.sub', list.previousElementSibling).textContent = money(s);
+        all += s;
+      });
+      total.textContent = money(all);
+    };
+    /* choosing a duration or typing an amount also ticks the row */
+    var onPick = function (e) {
+      if (e.target.matches('select, .own')) $('input[type="checkbox"]', e.target.closest('li')).checked = e.target.value !== '';
+      sum();
+    };
+    calc.addEventListener('change', onPick);
+    calc.addEventListener('input', onPick);
+    $('#cost-reset').addEventListener('click', function () {
+      rows.forEach(function (li) {
+        var c = $('input[type="checkbox"]', li), sel = $('select', li), own = $('.own', li);
+        c.checked = c.defaultChecked;
+        if (sel) $$('option', sel).forEach(function (o) { o.selected = o.defaultSelected; });
+        if (own) own.value = '';
+      });
+      sum();
+    });
     sum();
   }
 
