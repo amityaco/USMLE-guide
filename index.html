@@ -11,7 +11,9 @@
 <link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --paper: #fbf9fc;      /* slide glass */
+  --paper: #f5f2fa;      /* slide glass */
+  --card: #ffffff;
+  --lift: 0 1px 2px rgba(44,34,96,.05), 0 10px 28px -14px rgba(44,34,96,.20);
   --wash: #f1edf7;       /* hematoxylin, 8% */
   --rule: #ddd6ea;
   --ink: #1f1b33;
@@ -30,8 +32,10 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --paper: #15122b;
-    --wash: #1e1a3a;
+    --paper: #110e24;
+    --card: #1a1633;
+    --lift: none;
+    --wash: #231e43;
     --rule: #342e5c;
     --ink: #ece8f8;
     --ink2: #b4aed0;
@@ -68,7 +72,7 @@ b { font-weight: 700; color: var(--hema-ink); }
   padding: 2.5rem 0 2rem; font-size: .95rem; line-height: 1.5;
 }
 .side-toggle { display: none; }
-.main { max-width: 47rem; padding: 3.5rem 0 7rem; min-width: 0; }
+.main { max-width: 50rem; padding: 2.5rem 0 6rem; min-width: 0; }
 
 /* progress bar: a US flag ribbon that unrolls right to left, stars leading */
 .progress {
@@ -86,7 +90,7 @@ b { font-weight: 700; color: var(--hema-ink); }
 /* ---- sidebar -------------------------------------------------------------- */
 .search input {
   width: 100%; padding: .6rem .8rem; font: inherit; color: var(--ink);
-  background: var(--paper); border: 1px solid var(--rule); border-radius: var(--r);
+  background: var(--card); border: 1px solid var(--rule); border-radius: var(--r);
 }
 .search input::placeholder { color: var(--ink2); opacity: .8; }
 #q-status { margin: .4rem 0 0; min-height: 1.4em; font-size: .85rem; color: var(--ink2); }
@@ -96,7 +100,7 @@ b { font-weight: 700; color: var(--hema-ink); }
   display: block; position: relative; padding: .4rem .8rem; padding-inline-start: 1.5rem;
   color: var(--ink2); text-decoration: none;
 }
-#toc a:hover { color: var(--hema-ink); background: var(--wash); }
+#toc a:hover { color: var(--hema-ink); background: var(--card); border-radius: var(--r); }
 #toc a.active { color: var(--hema-ink); font-weight: 700; }
 #toc a.active::before {
   content: ""; position: absolute; inset-inline-start: .3rem; top: .7rem; width: .9rem; height: .9rem;
@@ -113,20 +117,34 @@ button.link {
 button.link:hover { color: var(--eosin-deep); }
 
 /* ---- hero ----------------------------------------------------------------- */
-.hero { padding-bottom: 2.5rem; }
-.hero h1 {
-  margin: 0; font: 900 clamp(2.3rem, 5.6vw, 3.6rem)/1.12 var(--serif); color: var(--hema-ink);
-  letter-spacing: -.01em;
+.hero { position: relative; overflow: hidden; color: #fff; background: #2a1f5e linear-gradient(250deg, #241a54 35%, #55306f 75%, #8a3a68); }
+.slide {
+  position: absolute; inset-block: 0; left: 0; width: min(56%, 50rem); height: 100%;
+  -webkit-mask-image: linear-gradient(to right, #000 25%, transparent 78%); mask-image: linear-gradient(to right, #000 25%, transparent 78%);
 }
-.hero .when { margin: .9rem 0 0; color: var(--ink2); font-size: .95rem; }
-.hero .who { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: .4rem 0 0; }
+.slide path { fill: #f08bb0; fill-opacity: .34; stroke: #ffd3e2; stroke-opacity: .38; stroke-width: 1.2; stroke-linejoin: round; }
+.slide g { fill: #1d1450; fill-opacity: .78; }
+.hero-in { position: relative; max-width: 74rem; margin: 0 auto; padding: 4rem 1.5rem 3rem; }
+.hero h1 {
+  margin: 0; font: 900 clamp(2.4rem, 6vw, 4.2rem)/1.1 var(--serif); letter-spacing: -.01em;
+  max-width: 13em; text-wrap: balance;
+}
+.hero p { color: #e3dbf6; }
+.hero .when { margin: 1rem 0 0; font-size: .95rem; }
+.hero .who { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; margin: .3rem 0 0; }
+.hero .who b, .hero .who a { color: #fff; }
 .hero .who a { text-decoration: none; }
 .hero .who a:hover { text-decoration: underline; }
+.hero :focus-visible { outline-color: #fff; }
+.facts { list-style: none; margin: 2.4rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1.2rem 2.75rem; }
+.facts li { max-width: 9.5rem; line-height: 1.4; font-size: .95rem; color: #e3dbf6; }
+.facts b { display: block; font: 900 2.9rem/1 var(--serif); color: #fff; margin-bottom: .35rem; }
+.intro { margin-bottom: 1.5rem; }
 .disc {
-  margin: 1.75rem 0 0; padding: .9rem 1.1rem; background: var(--wash);
-  border: 1px solid var(--rule); border-inline-start: 4px solid var(--hema); border-radius: var(--r);
+  margin: 0; padding: .9rem 1.2rem; background: var(--card); box-shadow: var(--lift);
+  border-inline-start: 4px solid var(--hema); border-radius: var(--r);
 }
-.path { margin: 2.25rem 0 0; padding: 0; }
+.path { margin: 1.5rem 0 0; padding: 1.4rem 1.75rem 1.6rem; background: var(--card); border-radius: 14px; box-shadow: var(--lift); }
 .path figcaption { font-weight: 500; font-size: .95rem; color: var(--ink2); margin-bottom: .6rem; }
 .bar { display: flex; gap: 3px; height: 10px; border-radius: 99px; overflow: hidden; }
 .bar i { display: block; }
@@ -145,15 +163,16 @@ button.link:hover { color: var(--eosin-deep); }
 .stages .s-c b::before { background: var(--ink2); }
 
 /* ---- sections ------------------------------------------------------------- */
-.sec { border-top: 1px solid var(--rule); }
+.sec { margin-top: 1.1rem; padding: 0 1.75rem; background: var(--card); border-radius: 14px; box-shadow: var(--lift); }
 .sec summary {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-  padding: 1.5rem 0; cursor: pointer; list-style: none;
+  padding: 1.25rem 0; cursor: pointer; list-style: none;
 }
 .sec summary::-webkit-details-marker { display: none; }
 /* section icons: Lucide (lucide.dev, ISC license) */
 .ico {
-  flex: none; width: 1.65rem; height: 1.65rem; fill: none; stroke: var(--eosin);
+  flex: none; box-sizing: border-box; width: 2.7rem; height: 2.7rem; padding: .6rem; border-radius: 10px;
+  background: var(--eosin-wash); fill: none; stroke: var(--eosin);
   stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round;
 }
 .sec h2 { flex: 1; min-width: 0; margin: 0; font: 700 clamp(1.45rem, 3.4vw, 1.8rem)/1.3 var(--serif); color: var(--hema-ink); }
@@ -296,9 +315,14 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
   .js .side-toggle[aria-expanded="true"]::after { transform: rotate(225deg); }
   .js .side-panel { display: none; padding-bottom: 1rem; max-height: 72vh; overflow-y: auto; }
   .js .side.open .side-panel { display: block; }
-  .main { padding-top: 2rem; }
+  .main { padding-top: 1.25rem; }
   .sec summary { gap: .7rem; }
-  .ico { width: 1.4rem; height: 1.4rem; }
+  .ico { width: 2.1rem; height: 2.1rem; padding: .42rem; border-radius: 8px; }
+  .sec, .path { padding-inline: 1rem; }
+  .hero-in { padding: 2.5rem 1.1rem 2.2rem; }
+  .slide { width: 100%; opacity: .28; }
+  .facts { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; margin-top: 1.8rem; }
+  .facts b { font-size: 2.3rem; }
   .stages { grid-template-columns: 1fr; gap: .9rem; }
   .tool { padding: 1rem 1rem 1.2rem; }
   .blocks { grid-template-columns: repeat(7, 1fr); }
@@ -333,7 +357,9 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
   body { background: #fff; color: #000; font-size: 11pt; padding-top: 0; }
   .page { display: block; max-width: none; padding: 0; }
   .main { max-width: none; padding: 0; }
-  .sec { break-inside: avoid-page; }
+  .sec, .path, .disc { break-inside: avoid-page; box-shadow: none; padding-inline: 0; }
+  .hero, .hero p, .hero b, .hero .who a, .facts li { background: none; color: #000; }
+  .slide { display: none; }
   .chev { display: none; }
   .video .frame { display: none; }
   a { color: inherit; }
@@ -343,6 +369,13 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
 </head>
 <body>
 <div class="progress" aria-hidden="true"><i></i></div>
+<header class="hero"><svg class="slide" viewBox="0 0 760 460" preserveAspectRatio="xMinYMid slice" aria-hidden="true"><path d="M155 106L203 121L193 149L151 118zM151 118L193 149L169 170L141 126zM141 126L169 170L136 171L127 127zM127 127L136 171L105 168L114 126zM114 126L105 168L77 157L102 121zM102 121L77 157L51 140L91 114zM91 114L51 140L30 114L82 103zM82 103L30 114L32 83L83 90zM83 90L32 83L45 57L89 79zM89 79L45 57L66 39L98 71zM98 71L66 39L90 23L107 65zM107 65L90 23L119 12L120 60zM120 60L119 12L154 16L134 62zM134 62L154 16L178 40L144 72zM144 72L178 40L192 66L150 83zM150 83L192 66L202 92L155 94zM155 94L202 92L203 121L155 106zM329 98L344 136L319 142L319 100zM319 100L319 142L293 136L307 98zM307 98L293 136L269 115L297 89zM297 89L269 115L262 84L295 76zM295 76L262 84L259 55L293 64zM293 64L259 55L264 28L295 52zM295 52L264 28L278 4L301 42zM301 42L278 4L303 -4L312 39zM312 39L303 -4L329 4L323 42zM323 42L329 4L352 19L332 49zM332 49L352 19L370 42L340 58zM340 58L370 42L384 70L346 70zM346 70L384 70L381 102L345 83zM345 83L381 102L364 122L337 92zM337 92L364 122L344 136L329 98zM195 284L167 331L151 310L188 275zM188 275L151 310L137 288L182 266zM182 266L137 288L126 261L178 255zM178 255L126 261L126 228L177 241zM177 241L126 228L144 199L185 228zM185 228L144 199L170 179L196 220zM196 220L170 179L196 167L207 215zM207 215L196 167L223 161L219 212zM219 212L223 161L252 160L230 212zM230 212L252 160L281 167L243 215zM243 215L281 167L299 192L250 226zM250 226L299 192L301 224L251 239zM251 239L301 224L297 255L249 252zM249 252L297 255L287 283L245 264zM245 264L287 283L274 312L240 276zM240 276L274 312L251 337L230 287zM230 287L251 337L221 348L218 291zM218 291L221 348L191 349L205 292zM205 292L191 349L167 331L195 284zM455 236L490 266L471 284L447 244zM447 244L471 284L446 298L437 250zM437 250L446 298L414 296L423 249zM423 249L414 296L385 282L411 243zM411 243L385 282L368 254L404 232zM404 232L368 254L355 228L399 220zM399 220L355 228L349 199L396 208zM396 208L349 199L353 169L398 196zM398 196L353 169L369 144L405 185zM405 185L369 144L400 136L417 182zM417 182L400 136L430 138L430 182zM430 182L430 138L458 147L442 187zM442 187L458 147L486 161L453 192zM453 192L486 161L508 185L463 202zM463 202L508 185L519 216L467 215zM467 215L519 216L511 246L464 228zM464 228L511 246L490 266L455 236zM67 295L104 303L89 326L60 305zM60 305L89 326L66 343L51 312zM51 312L66 343L36 354L38 317zM38 317L36 354L5 342L25 312zM25 312L5 342L-15 318L17 302zM17 302L-15 318L-24 291L13 290zM13 290L-24 291L-22 262L14 278zM14 278L-22 262L-3 239L22 269zM22 269L-3 239L28 232L35 266zM35 266L28 232L58 239L47 269zM47 269L58 239L87 249L60 273zM60 273L87 249L106 274L68 283zM68 283L106 274L104 303L67 295zM538 110L507 139L494 114L532 100zM532 100L494 114L497 85L534 88zM534 88L497 85L514 61L541 78zM541 78L514 61L533 38L549 68zM549 68L533 38L561 22L560 62zM560 62L561 22L591 25L573 63zM573 63L591 25L608 46L580 72zM580 72L608 46L620 68L585 81zM585 81L620 68L626 95L588 92zM588 92L626 95L615 125L583 105zM583 105L615 125L588 144L572 113zM572 113L588 144L559 151L560 116zM560 116L559 151L532 149L548 115zM548 115L532 149L507 139L538 110zM428 388L473 393L465 420L425 400zM425 400L465 420L442 439L415 408zM415 408L442 439L412 445L402 410zM402 410L412 445L382 443L389 410zM389 410L382 443L351 437L376 407zM376 407L351 437L327 418L366 399zM366 399L327 418L321 391L364 387zM364 387L321 391L327 366L367 377zM367 377L327 366L340 343L372 367zM372 367L340 343L362 325L381 360zM381 360L362 325L393 319L394 357zM394 357L393 319L424 327L407 361zM407 361L424 327L446 346L417 369zM417 369L446 346L464 367L424 377zM424 377L464 367L473 393L428 388zM596 335L589 382L564 365L585 327zM585 327L564 365L545 342L577 318zM577 318L545 342L530 316L571 307zM571 307L530 316L526 282L569 292zM569 292L526 282L544 253L577 280zM577 280L544 253L568 234L587 272zM587 272L568 234L596 226L598 269zM598 269L596 226L625 224L611 268zM611 268L625 224L653 238L622 274zM622 274L653 238L667 268L628 287zM628 287L667 268L667 301L628 300zM628 300L667 301L658 330L624 312zM624 312L658 330L646 359L619 325zM619 325L646 359L620 377L608 333zM608 333L620 377L589 382L596 335zM129 444L155 476L129 489L118 449zM118 449L129 489L100 481L106 446zM106 446L100 481L76 466L96 439zM96 439L76 466L55 444L87 430zM87 430L55 444L43 416L82 418zM82 418L43 416L49 387L84 406zM84 406L49 387L70 369L93 399zM93 399L70 369L93 358L103 394zM103 394L93 358L121 356L114 393zM114 393L121 356L151 366L127 397zM127 397L151 366L167 395L134 409zM134 409L167 395L169 424L135 422zM135 422L169 424L167 451L134 433zM134 433L167 451L155 476L129 444zM724 200L757 214L737 233L715 208zM715 208L737 233L709 236L704 209zM704 209L709 236L680 237L692 210zM692 210L680 237L652 221L680 203zM680 203L652 221L644 193L676 191zM676 191L644 193L650 169L679 181zM679 181L650 169L665 149L685 173zM685 173L665 149L690 137L696 168zM696 168L690 137L719 144L708 171zM708 171L719 144L740 164L717 179zM717 179L740 164L757 187L724 189zM724 189L757 187L757 214L724 200z"/><g><ellipse cx="184" cy="127" rx="11.4" ry="7.5" transform="rotate(27 184 127)"/><ellipse cx="170" cy="147" rx="11.4" ry="7.5" transform="rotate(46 170 147)"/><ellipse cx="146" cy="157" rx="11.4" ry="7.5" transform="rotate(67 146 157)"/><ellipse cx="120" cy="156" rx="11.4" ry="7.5" transform="rotate(90 120 156)"/><ellipse cx="97" cy="150" rx="11.4" ry="7.5" transform="rotate(113 97 150)"/><ellipse cx="74" cy="139" rx="11.4" ry="7.5" transform="rotate(136 74 139)"/><ellipse cx="55" cy="121" rx="11.4" ry="7.5" transform="rotate(158 55 121)"/><ellipse cx="48" cy="98" rx="11.4" ry="7.5" transform="rotate(178 48 98)"/><ellipse cx="54" cy="75" rx="11.4" ry="7.5" transform="rotate(-163 54 75)"/><ellipse cx="68" cy="57" rx="11.4" ry="7.5" transform="rotate(-144 68 57)"/><ellipse cx="86" cy="43" rx="11.4" ry="7.5" transform="rotate(-123 86 43)"/><ellipse cx="107" cy="32" rx="11.4" ry="7.5" transform="rotate(-102 107 32)"/><ellipse cx="133" cy="29" rx="11.4" ry="7.5" transform="rotate(-79 133 29)"/><ellipse cx="158" cy="41" rx="11.4" ry="7.5" transform="rotate(-55 158 41)"/><ellipse cx="173" cy="61" rx="11.4" ry="7.5" transform="rotate(-33 173 61)"/><ellipse cx="183" cy="82" rx="11.4" ry="7.5" transform="rotate(-12 183 82)"/><ellipse cx="187" cy="104" rx="11.4" ry="7.5" transform="rotate(8 187 104)"/><ellipse cx="329" cy="126" rx="9.6" ry="6.3" transform="rotate(79 329 126)"/><ellipse cx="309" cy="126" rx="9.6" ry="6.3" transform="rotate(100 309 126)"/><ellipse cx="288" cy="116" rx="9.6" ry="6.3" transform="rotate(124 288 116)"/><ellipse cx="275" cy="93" rx="9.6" ry="6.3" transform="rotate(151 275 93)"/><ellipse cx="271" cy="70" rx="9.6" ry="6.3" transform="rotate(-180 271 70)"/><ellipse cx="272" cy="47" rx="9.6" ry="6.3" transform="rotate(-154 272 47)"/><ellipse cx="280" cy="26" rx="9.6" ry="6.3" transform="rotate(-131 280 26)"/><ellipse cx="296" cy="13" rx="9.6" ry="6.3" transform="rotate(-111 296 13)"/><ellipse cx="317" cy="13" rx="9.6" ry="6.3" transform="rotate(-91 317 13)"/><ellipse cx="336" cy="22" rx="9.6" ry="6.3" transform="rotate(-69 336 22)"/><ellipse cx="353" cy="38" rx="9.6" ry="6.3" transform="rotate(-43 353 38)"/><ellipse cx="366" cy="58" rx="9.6" ry="6.3" transform="rotate(-14 366 58)"/><ellipse cx="371" cy="83" rx="9.6" ry="6.3" transform="rotate(14 371 83)"/><ellipse cx="362" cy="105" rx="9.6" ry="6.3" transform="rotate(38 362 105)"/><ellipse cx="347" cy="118" rx="9.6" ry="6.3" transform="rotate(59 347 118)"/><ellipse cx="170" cy="307" rx="12.7" ry="8.3" transform="rotate(128 170 307)"/><ellipse cx="157" cy="290" rx="12.7" ry="8.3" transform="rotate(145 157 290)"/><ellipse cx="147" cy="270" rx="12.7" ry="8.3" transform="rotate(163 147 270)"/><ellipse cx="143" cy="246" rx="12.7" ry="8.3" transform="rotate(-177 143 246)"/><ellipse cx="150" cy="220" rx="12.7" ry="8.3" transform="rotate(-155 150 220)"/><ellipse cx="168" cy="200" rx="12.7" ry="8.3" transform="rotate(-133 168 200)"/><ellipse cx="189" cy="188" rx="12.7" ry="8.3" transform="rotate(-112 189 188)"/><ellipse cx="211" cy="180" rx="12.7" ry="8.3" transform="rotate(-93 211 180)"/><ellipse cx="233" cy="177" rx="12.7" ry="8.3" transform="rotate(-76 233 177)"/><ellipse cx="256" cy="180" rx="12.7" ry="8.3" transform="rotate(-60 256 180)"/><ellipse cx="276" cy="193" rx="12.7" ry="8.3" transform="rotate(-43 276 193)"/><ellipse cx="284" cy="217" rx="12.7" ry="8.3" transform="rotate(-26 284 217)"/><ellipse cx="283" cy="242" rx="12.7" ry="8.3" transform="rotate(-7 283 242)"/><ellipse cx="277" cy="265" rx="12.7" ry="8.3" transform="rotate(14 277 265)"/><ellipse cx="268" cy="288" rx="12.7" ry="8.3" transform="rotate(36 268 288)"/><ellipse cx="254" cy="310" rx="12.7" ry="8.3" transform="rotate(57 254 310)"/><ellipse cx="232" cy="325" rx="12.7" ry="8.3" transform="rotate(77 232 325)"/><ellipse cx="207" cy="330" rx="12.7" ry="8.3" transform="rotate(95 207 330)"/><ellipse cx="185" cy="323" rx="12.7" ry="8.3" transform="rotate(112 185 323)"/><ellipse cx="471" cy="263" rx="11.2" ry="7.3" transform="rotate(50 471 263)"/><ellipse cx="453" cy="277" rx="11.2" ry="7.3" transform="rotate(69 453 277)"/><ellipse cx="430" cy="282" rx="11.2" ry="7.3" transform="rotate(90 430 282)"/><ellipse cx="405" cy="275" rx="11.2" ry="7.3" transform="rotate(113 405 275)"/><ellipse cx="386" cy="258" rx="11.2" ry="7.3" transform="rotate(136 386 258)"/><ellipse cx="374" cy="236" rx="11.2" ry="7.3" transform="rotate(159 374 236)"/><ellipse cx="367" cy="214" rx="11.2" ry="7.3" transform="rotate(-179 367 214)"/><ellipse cx="366" cy="190" rx="11.2" ry="7.3" transform="rotate(-159 366 190)"/><ellipse cx="374" cy="168" rx="11.2" ry="7.3" transform="rotate(-140 374 168)"/><ellipse cx="394" cy="154" rx="11.2" ry="7.3" transform="rotate(-121 394 154)"/><ellipse cx="418" cy="151" rx="11.2" ry="7.3" transform="rotate(-101 418 151)"/><ellipse cx="442" cy="156" rx="11.2" ry="7.3" transform="rotate(-79 442 156)"/><ellipse cx="464" cy="165" rx="11.2" ry="7.3" transform="rotate(-56 464 165)"/><ellipse cx="484" cy="181" rx="11.2" ry="7.3" transform="rotate(-32 484 181)"/><ellipse cx="498" cy="203" rx="11.2" ry="7.3" transform="rotate(-10 498 203)"/><ellipse cx="499" cy="228" rx="11.2" ry="7.3" transform="rotate(11 499 228)"/><ellipse cx="487" cy="249" rx="11.2" ry="7.3" transform="rotate(31 487 249)"/><ellipse cx="86" cy="311" rx="8.6" ry="5.6" transform="rotate(24 86 311)"/><ellipse cx="71" cy="327" rx="8.6" ry="5.6" transform="rotate(50 71 327)"/><ellipse cx="50" cy="338" rx="8.6" ry="5.6" transform="rotate(79 50 338)"/><ellipse cx="23" cy="338" rx="8.6" ry="5.6" transform="rotate(109 23 338)"/><ellipse cx="3" cy="323" rx="8.6" ry="5.6" transform="rotate(139 3 323)"/><ellipse cx="-9" cy="302" rx="8.6" ry="5.6" transform="rotate(166 -9 302)"/><ellipse cx="-12" cy="279" rx="8.6" ry="5.6" transform="rotate(-169 -12 279)"/><ellipse cx="-3" cy="258" rx="8.6" ry="5.6" transform="rotate(-143 -3 258)"/><ellipse cx="18" cy="245" rx="8.6" ry="5.6" transform="rotate(-116 18 245)"/><ellipse cx="43" cy="245" rx="8.6" ry="5.6" transform="rotate(-86 43 245)"/><ellipse cx="66" cy="252" rx="8.6" ry="5.6" transform="rotate(-56 66 252)"/><ellipse cx="86" cy="266" rx="8.6" ry="5.6" transform="rotate(-27 86 266)"/><ellipse cx="94" cy="289" rx="8.6" ry="5.6" transform="rotate(-1 94 289)"/><ellipse cx="511" cy="120" rx="9.1" ry="6.0" transform="rotate(148 511 120)"/><ellipse cx="507" cy="98" rx="9.1" ry="6.0" transform="rotate(172 507 98)"/><ellipse cx="516" cy="76" rx="9.1" ry="6.0" transform="rotate(-162 516 76)"/><ellipse cx="530" cy="57" rx="9.1" ry="6.0" transform="rotate(-132 530 57)"/><ellipse cx="549" cy="41" rx="9.1" ry="6.0" transform="rotate(-103 549 41)"/><ellipse cx="573" cy="36" rx="9.1" ry="6.0" transform="rotate(-77 573 36)"/><ellipse cx="593" cy="46" rx="9.1" ry="6.0" transform="rotate(-53 593 46)"/><ellipse cx="604" cy="63" rx="9.1" ry="6.0" transform="rotate(-32 604 63)"/><ellipse cx="612" cy="82" rx="9.1" ry="6.0" transform="rotate(-8 612 82)"/><ellipse cx="610" cy="106" rx="9.1" ry="6.0" transform="rotate(18 610 106)"/><ellipse cx="594" cy="127" rx="9.1" ry="6.0" transform="rotate(48 594 127)"/><ellipse cx="571" cy="137" rx="9.1" ry="6.0" transform="rotate(77 571 137)"/><ellipse cx="548" cy="139" rx="9.1" ry="6.0" transform="rotate(103 548 139)"/><ellipse cx="527" cy="134" rx="9.1" ry="6.0" transform="rotate(127 527 134)"/><ellipse cx="456" cy="402" rx="9.9" ry="6.5" transform="rotate(16 456 402)"/><ellipse cx="443" cy="421" rx="9.9" ry="6.5" transform="rotate(37 443 421)"/><ellipse cx="421" cy="432" rx="9.9" ry="6.5" transform="rotate(61 421 432)"/><ellipse cx="396" cy="434" rx="9.9" ry="6.5" transform="rotate(89 396 434)"/><ellipse cx="372" cy="430" rx="9.9" ry="6.5" transform="rotate(117 372 430)"/><ellipse cx="349" cy="420" rx="9.9" ry="6.5" transform="rotate(143 349 420)"/><ellipse cx="337" cy="400" rx="9.9" ry="6.5" transform="rotate(165 337 400)"/><ellipse cx="337" cy="379" rx="9.9" ry="6.5" transform="rotate(-174 337 379)"/><ellipse cx="345" cy="360" rx="9.9" ry="6.5" transform="rotate(-154 345 360)"/><ellipse cx="359" cy="343" rx="9.9" ry="6.5" transform="rotate(-131 359 343)"/><ellipse cx="381" cy="333" rx="9.9" ry="6.5" transform="rotate(-105 381 333)"/><ellipse cx="407" cy="334" rx="9.9" ry="6.5" transform="rotate(-77 407 334)"/><ellipse cx="428" cy="346" rx="9.9" ry="6.5" transform="rotate(-50 428 346)"/><ellipse cx="444" cy="361" rx="9.9" ry="6.5" transform="rotate(-26 444 361)"/><ellipse cx="455" cy="380" rx="9.9" ry="6.5" transform="rotate(-4 455 380)"/><ellipse cx="580" cy="360" rx="10.1" ry="6.6" transform="rotate(108 580 360)"/><ellipse cx="563" cy="344" rx="10.1" ry="6.6" transform="rotate(131 563 344)"/><ellipse cx="549" cy="324" rx="10.1" ry="6.6" transform="rotate(155 549 324)"/><ellipse cx="541" cy="299" rx="10.1" ry="6.6" transform="rotate(-179 541 299)"/><ellipse cx="547" cy="273" rx="10.1" ry="6.6" transform="rotate(-153 547 273)"/><ellipse cx="564" cy="254" rx="10.1" ry="6.6" transform="rotate(-128 564 254)"/><ellipse cx="585" cy="243" rx="10.1" ry="6.6" transform="rotate(-104 585 243)"/><ellipse cx="608" cy="239" rx="10.1" ry="6.6" transform="rotate(-83 608 239)"/><ellipse cx="632" cy="243" rx="10.1" ry="6.6" transform="rotate(-61 632 243)"/><ellipse cx="649" cy="262" rx="10.1" ry="6.6" transform="rotate(-38 649 262)"/><ellipse cx="655" cy="288" rx="10.1" ry="6.6" transform="rotate(-12 655 288)"/><ellipse cx="651" cy="313" rx="10.1" ry="6.6" transform="rotate(14 651 313)"/><ellipse cx="643" cy="336" rx="10.1" ry="6.6" transform="rotate(40 643 336)"/><ellipse cx="627" cy="356" rx="10.1" ry="6.6" transform="rotate(64 627 356)"/><ellipse cx="604" cy="365" rx="10.1" ry="6.6" transform="rotate(87 604 365)"/><ellipse cx="136" cy="471" rx="9.1" ry="6.0" transform="rotate(63 136 471)"/><ellipse cx="113" cy="473" rx="9.1" ry="6.0" transform="rotate(87 113 473)"/><ellipse cx="92" cy="464" rx="9.1" ry="6.0" transform="rotate(113 92 464)"/><ellipse cx="73" cy="449" rx="9.1" ry="6.0" transform="rotate(142 73 449)"/><ellipse cx="60" cy="429" rx="9.1" ry="6.0" transform="rotate(170 60 429)"/><ellipse cx="57" cy="404" rx="9.1" ry="6.0" transform="rotate(-163 57 404)"/><ellipse cx="69" cy="385" rx="9.1" ry="6.0" transform="rotate(-140 69 385)"/><ellipse cx="86" cy="374" rx="9.1" ry="6.0" transform="rotate(-117 86 374)"/><ellipse cx="107" cy="368" rx="9.1" ry="6.0" transform="rotate(-93 107 368)"/><ellipse cx="131" cy="371" rx="9.1" ry="6.0" transform="rotate(-67 131 371)"/><ellipse cx="151" cy="388" rx="9.1" ry="6.0" transform="rotate(-38 151 388)"/><ellipse cx="158" cy="412" rx="9.1" ry="6.0" transform="rotate(-10 158 412)"/><ellipse cx="158" cy="434" rx="9.1" ry="6.0" transform="rotate(17 158 434)"/><ellipse cx="152" cy="456" rx="9.1" ry="6.0" transform="rotate(40 152 456)"/><ellipse cx="738" cy="218" rx="7.5" ry="4.9" transform="rotate(36 738 218)"/><ellipse cx="718" cy="227" rx="7.5" ry="4.9" transform="rotate(64 718 227)"/><ellipse cx="696" cy="229" rx="7.5" ry="4.9" transform="rotate(96 696 229)"/><ellipse cx="672" cy="223" rx="7.5" ry="4.9" transform="rotate(130 672 223)"/><ellipse cx="657" cy="204" rx="7.5" ry="4.9" transform="rotate(162 657 204)"/><ellipse cx="656" cy="182" rx="7.5" ry="4.9" transform="rotate(-170 656 182)"/><ellipse cx="665" cy="164" rx="7.5" ry="4.9" transform="rotate(-144 665 164)"/><ellipse cx="681" cy="151" rx="7.5" ry="4.9" transform="rotate(-116 681 151)"/><ellipse cx="704" cy="149" rx="7.5" ry="4.9" transform="rotate(-84 704 149)"/><ellipse cx="725" cy="160" rx="7.5" ry="4.9" transform="rotate(-50 725 160)"/><ellipse cx="740" cy="177" rx="7.5" ry="4.9" transform="rotate(-18 740 177)"/><ellipse cx="747" cy="198" rx="7.5" ry="4.9" transform="rotate(10 747 198)"/></g></svg><div class="hero-in">
+  <h1>איך התכוננתי ל-USMLE Step 1</h1>
+  <p class="when">נכתב בנובמבר 2026</p>
+  <p class="who"><b>עמית יעקובוביץ'</b>
+    <a class="p" href="mailto:amit.yaco@gmail.com">amit.yaco@gmail.com</a></p>
+  <ul class="facts"><li><b>7</b><span>חודשי הכנה, ממרץ עד אוקטובר</span></li><li><b>6</b><span>שבועות של Dedicated</span></li><li><b>100</b><span>שאלות ביום <span style="white-space:nowrap">ב-Dedicated</span></span></li><li><b>8</b><span>טפסי NBME</span></li></ul>
+</div></header>
 <div class="page">
   <aside class="side" id="side">
     <button class="side-toggle" type="button" id="side-toggle" aria-expanded="false" aria-controls="side-panel">תוכן עניינים</button>
@@ -361,12 +394,8 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
   </aside>
   <main class="main" id="main">
 
-<header class="hero">
-  <h1>איך התכוננתי ל-USMLE Step 1</h1>
-  <p class="when">נכתב בנובמבר 2026</p>
-  <p class="who"><b>עמית יעקובוביץ'</b>
-    <a class="p" href="mailto:amit.yaco@gmail.com">amit.yaco@gmail.com</a></p>
-  <div class="disc"><b>חשוב:</b> זו חוויה אישית שלי, ובשום אופן לא המלצה גורפת איך כדאי להתנהל. מומלץ להבין איך הכי מתאים לכל אחד ללמוד.</div>
+
+<div class="intro"><div class="disc"><b>חשוב:</b> זו חוויה אישית שלי, ובשום אופן לא המלצה גורפת איך כדאי להתנהל. מומלץ להבין איך הכי מתאים לכל אחד ללמוד.</div>
   <figure class="path">
     <figcaption>המסלול שלי בקצרה</figcaption>
     <div class="bar" aria-hidden="true"><i class="a"></i><i class="b"></i><i class="c"></i></div>
@@ -375,8 +404,7 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
       <li class="s-b"><b>Dedicated</b>חודש וחצי של חופש מלא ללמידה אינטנסיבית.</li>
       <li class="s-c"><b>אוקטובר</b>המבחן, ושבועיים אחריו הגיעו התוצאות.</li>
     </ul>
-  </figure>
-</header>
+  </figure></div>
 <section class="sec" id="tests"><details open><summary><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="m16 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="m2 16 3-8 3 8c-.87.65-1.92 1-3 1s-2.13-.35-3-1Z" /><path d="M7 21h10" /><path d="M12 3v18" /><path d="M3 7h2c2 0 5-1 7-2 2 1 5 2 7 2h2" /></svg><h2>על המבחנים: Step&nbsp;1 מול Step&nbsp;2</h2><span class="chev" aria-hidden="true"></span></summary><div class="sec-body"><ul>
 <li><b>Step 1:</b> המבחן הוא Pass/Fail. לא ידוע אחוז רשמי, וההערכה היא בין <span class="p">61-70%</span> תשובות נכונות.</li>
 <li><b>Step 2:</b> יש לו ציון, והוא כן חשוב. אפשר לעשות אותו גם בישראל.</li>
