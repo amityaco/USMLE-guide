@@ -244,6 +244,10 @@ input[type="range"] { width: 100%; margin: .5rem 0 .3rem; accent-color: var(--he
 .calc .grp h3 { margin: 0; }
 .calc .sub { color: var(--ink2); font-variant-numeric: tabular-nums; }
 .calc .total { position: sticky; bottom: 0; background: var(--wash); padding-bottom: .5rem; }
+.sums { display: flex; flex-direction: column; align-items: flex-end; }
+.ils { margin-top: .2rem; font-size: 1.15rem; font-variant-numeric: tabular-nums; }
+.ils bdi { color: var(--hema-ink); }
+.calc .rate { margin: .5rem 0 0; font-size: .85rem; color: var(--ink2); }
 #cost-reset { margin-top: .8rem; }
 .calc input[type="checkbox"], .done input { width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--hema); }
 .done input { transform: translateY(.18rem); }
@@ -526,7 +530,8 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
 <li><input type="checkbox" id="c21" data-amt="945"><label for="c21">בקשה ל-Pathway</label><span class="amt p">$945</span><small>ECFMG. לא כולל את מבחן האנגלית OET, שמשולם בנפרד</small></li>
 <li><input type="checkbox" id="c22" data-amt="955"><label for="c22">בחינת Step 3</label><span class="amt p">$955</span><small>רק בארה"ב, בלי תוספת אזורית</small></li>
 </ul>
-<div class="total"><span>סה"כ</span><output aria-live="polite" id="cost-total">$1,595</output></div>
+<div class="total"><span>סה"כ</span><span class="sums"><output aria-live="polite" id="cost-total">$1,595</output><span class="ils" id="cost-ils"></span></span></div>
+<p class="rate" id="cost-rate"></p>
 <button class="link js-only" id="cost-reset" type="button">איפוס הבחירות</button>
 </div><ul>
 <li><b>לא צריך הכול:</b> רוב האנשים בוחרים מאגר שאלות אחד, AMBOSS או UWorld. ההשוואה המלאה נמצאת ב<a href="#qbank">סעיף על המאגרים</a>.</li>
@@ -708,6 +713,14 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
       v = Math.round(v * 100) / 100;
       return '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
     };
+    /* shekels: the day's dollar rate is fetched below; until then (or offline) a saved rate is used */
+    var rate = { v: 3.384, date: '2027-01-01', live: false }, dollars = 0;
+    var paintIls = function () {
+      $('#cost-ils').innerHTML = 'בערך <bdi>₪' + Math.round(dollars * rate.v).toLocaleString('en-US') + '</bdi>';
+      $('#cost-rate').textContent = (rate.live ? 'לפי שער הדולר העדכני: ' : 'לפי שער דולר שמור, כי השער העדכני לא נטען: ') +
+        rate.v.toFixed(3) + ' שקלים לדולר, מתאריך ' + rate.date.split('-').reverse().map(Number).join('.') +
+        '. חברת האשראי עשויה לגבות שער אחר ועמלת המרה.';
+    };
     var sum = function () {
       var all = 0;
       $$('.items', calc).forEach(function (list) {
@@ -722,12 +735,36 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
         all += s;
       });
       total.textContent = money(all);
+      dollars = all;
+      paintIls();
     };
     /* choosing a duration or typing an amount also ticks the row */
     var onPick = function (e) {
       if (e.target.matches('select, .own')) $('input[type="checkbox"]', e.target.closest('li')).checked = e.target.value !== '';
       sum();
     };
+    /* free sources without a key, tried in order until one gives a sensible rate */
+    var sources = [
+      ['https://api.frankfurter.dev/v1/latest?base=USD&symbols=ILS', function (d) { return [d.rates.ILS, d.date]; }],
+      ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json', function (d) { return [d.usd.ils, d.date]; }],
+      ['https://latest.currency-api.pages.dev/v1/currencies/usd.min.json', function (d) { return [d.usd.ils, d.date]; }]
+    ];
+    var loadRate = function (i) {
+      if (i >= sources.length || !window.fetch) return;
+      var ctl = window.AbortController ? new AbortController() : null;
+      var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
+      fetch(sources[i][0], { credentials: 'omit', referrerPolicy: 'no-referrer', signal: ctl ? ctl.signal : undefined })
+        .then(function (res) { if (!res.ok) throw new Error(res.status); return res.json(); })
+        .then(function (d) {
+          var got = sources[i][1](d);
+          if (!(got[0] > 1 && got[0] < 10) || !/^\d{4}-\d\d-\d\d$/.test(got[1])) throw new Error('rate');
+          rate = { v: got[0], date: got[1], live: true };
+          paintIls();
+        })
+        .catch(function () { loadRate(i + 1); })
+        .then(function () { clearTimeout(timer); });
+    };
+    loadRate(0);
     calc.addEventListener('change', onPick);
     calc.addEventListener('input', onPick);
     $('#cost-reset').addEventListener('click', function () {
