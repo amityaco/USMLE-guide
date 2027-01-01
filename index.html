@@ -91,13 +91,14 @@ b { font-weight: 700; color: var(--hema-ink); }
 .search input::placeholder { color: var(--ink2); opacity: .8; }
 #q-status { margin: .4rem 0 0; min-height: 1.4em; font-size: .85rem; color: var(--ink2); }
 #toc { list-style: none; margin: .75rem 0 0; padding: 0; }
-#toc li { margin: 0; }
+#toc li { margin: 0 0 .4rem; }
 #toc a {
   display: block; position: relative; padding: .4rem .8rem; padding-inline-start: 1.5rem;
   color: var(--ink2); text-decoration: none;
+  border: 1px solid var(--rule); border-radius: var(--r);
 }
 #toc a:hover { color: var(--hema-ink); background: var(--wash); }
-#toc a.active { color: var(--hema-ink); font-weight: 700; }
+#toc a.active { color: var(--hema-ink); font-weight: 700; border-color: var(--eosin-rule); background: var(--wash); }
 #toc a.active::before {
   content: ""; position: absolute; inset-inline-start: .3rem; top: .7rem; width: .9rem; height: .9rem;
   background: var(--eosin);
@@ -145,7 +146,9 @@ button.link:hover { color: var(--eosin-deep); }
 .stages .s-c b::before { background: var(--ink2); }
 
 /* ---- sections ------------------------------------------------------------- */
-.sec { border-top: 1px solid var(--rule); }
+/* a light frame round every topic; the one being read is picked out */
+.sec { margin-bottom: 1.1rem; padding: 0 1.5rem; border: 1px solid var(--rule); border-radius: 12px; transition: border-color .2s; }
+.sec.reading { border-color: var(--eosin-rule); }
 .sec summary {
   display: flex; align-items: center; justify-content: space-between; gap: 1rem;
   padding: 1.5rem 0; cursor: pointer; list-style: none;
@@ -297,6 +300,7 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
   .js .side-panel { display: none; padding-bottom: 1rem; max-height: 72vh; overflow-y: auto; }
   .js .side.open .side-panel { display: block; }
   .main { padding-top: 2rem; }
+  .sec { padding-inline: .9rem; }
   .sec summary { gap: .7rem; }
   .ico { width: 1.4rem; height: 1.4rem; }
   .stages { grid-template-columns: 1fr; gap: .9rem; }
@@ -333,7 +337,7 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
   body { background: #fff; color: #000; font-size: 11pt; padding-top: 0; }
   .page { display: block; max-width: none; padding: 0; }
   .main { max-width: none; padding: 0; }
-  .sec { break-inside: avoid-page; }
+  .sec { break-inside: avoid-page; border-color: #ccc !important; }
   .chev { display: none; }
   .video .frame { display: none; }
   a { color: inherit; }
@@ -588,6 +592,7 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
     });
     if (id !== lastId) {
       lastId = id;
+      sections.forEach(function (s) { s.classList.toggle('reading', s.id === id); });
       tocLinks.forEach(function (a) { a.classList.toggle('active', a.getAttribute('href') === '#' + id); });
     }
     ticking = false;
