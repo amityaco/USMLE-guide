@@ -1,0 +1,5 @@
+/* Source for daisyui.css. Rebuild after using new daisyUI classes in index.html:
+   npm i tailwindcss @tailwindcss/cli daisyui && npx tailwindcss -i daisyui.src.css -o daisyui.css --minify */
+@import "tailwindcss" source(none);
+@source "./index.html";
+@plugin "daisyui" { themes: caramellatte --default, coffee --prefersdark; }
