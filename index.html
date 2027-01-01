@@ -718,8 +718,7 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
     var paintIls = function () {
       $('#cost-ils').innerHTML = 'בערך <bdi>₪' + Math.round(dollars * rate.v).toLocaleString('en-US') + '</bdi>';
       $('#cost-rate').textContent = 'לפי ' + rate.name + (rate.live ? ': ' : ' ששמור בדף, כי השער העדכני לא נטען: ') +
-        rate.v.toFixed(3) + ' שקלים לדולר, מתאריך ' + rate.date.split('-').reverse().map(Number).join('.') +
-        '. חברת האשראי עשויה לגבות שער אחר ועמלת המרה.';
+        rate.v.toFixed(3) + ' שקלים לדולר, מתאריך ' + rate.date.split('-').reverse().map(Number).join('.');
     };
     var sum = function () {
       var all = 0;
