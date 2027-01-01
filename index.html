@@ -101,7 +101,7 @@ button { cursor: pointer; }
 .sec-body > p, .sec-body > div > p { margin-bottom: 1rem; }
 .sec-body h3 { margin: 1.75rem 0 .75rem; font-size: 1.2rem; line-height: 1.4; font-weight: 700; }
 .sec-body .note { font-size: .9rem; line-height: 1.7; color: var(--soft); }
-.tip { display: block; margin: 0 0 1rem; font-size: 1rem; line-height: 1.7; }
+.tip { display: block; color: var(--color-base-content); background: color-mix(in oklab, var(--color-warning) 22%, var(--color-base-100)); border: 0; border-inline-start: 4px solid var(--color-warning); margin: 0 0 1rem; font-size: 1rem; line-height: 1.7; }
 mark.hl { background: color-mix(in oklab, var(--color-warning) 55%, transparent); color: inherit; border-radius: 2px; }
 figure { margin: 1rem 0 .5rem; }
 figure.path { margin-top: 0; }
@@ -116,6 +116,7 @@ li .zoom, .video { max-width: 34rem; }
 .tablewrap { overflow-x: auto; margin: 1rem 0; background: var(--color-base-100); border-radius: var(--radius-box); }
 table.prices { font-size: .97rem; }
 .prices th { color: inherit; }
+.prices td:nth-child(2) { white-space: nowrap; }
 .prices .num { text-align: end; font-variant-numeric: tabular-nums; white-space: nowrap; font-weight: 700; }
 .prices tr.grp td { font-weight: 700; background: var(--color-base-300); }
 .segmented button[aria-pressed="true"] { --btn-color: var(--color-primary); --btn-fg: var(--color-primary-content); }
@@ -142,7 +143,7 @@ table.prices { font-size: .97rem; }
 }
 .calc .items label { cursor: pointer; font-weight: 500; grid-column: 2; }
 .calc .items small { grid-column: 2 / 4; font-size: .87rem; color: var(--soft); }
-.checkbox { --radius-selector: .7rem; }
+.checkbox { border-radius: .3rem; }
 .calc .select, .calc .own { width: 8.6rem; font-size: .95rem; }
 .calc .amt { grid-column: 4; text-align: left; font-weight: 700; font-variant-numeric: tabular-nums; }
 .calc .grp { display: flex; justify-content: space-between; align-items: baseline; margin: 1.9rem 0 .5rem; }
