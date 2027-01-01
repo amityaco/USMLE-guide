@@ -714,10 +714,10 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
       return '$' + v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 });
     };
     /* shekels: the day's dollar rate is fetched below; until then (or offline) a saved rate is used */
-    var rate = { v: 3.384, date: '2027-01-01', live: false }, dollars = 0;
+    var rate = { v: 3.364, date: '2026-12-31', name: 'השער היציג של בנק ישראל', live: false }, dollars = 0;
     var paintIls = function () {
       $('#cost-ils').innerHTML = 'בערך <bdi>₪' + Math.round(dollars * rate.v).toLocaleString('en-US') + '</bdi>';
-      $('#cost-rate').textContent = (rate.live ? 'לפי שער הדולר העדכני: ' : 'לפי שער דולר שמור, כי השער העדכני לא נטען: ') +
+      $('#cost-rate').textContent = 'לפי ' + rate.name + (rate.live ? ': ' : ' ששמור בדף, כי השער העדכני לא נטען: ') +
         rate.v.toFixed(3) + ' שקלים לדולר, מתאריך ' + rate.date.split('-').reverse().map(Number).join('.') +
         '. חברת האשראי עשויה לגבות שער אחר ועמלת המרה.';
     };
@@ -745,9 +745,9 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
     };
     /* free sources without a key, tried in order until one gives a sensible rate */
     var sources = [
-      ['https://api.frankfurter.dev/v1/latest?base=USD&symbols=ILS', function (d) { return [d.rates.ILS, d.date]; }],
-      ['https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.min.json', function (d) { return [d.usd.ils, d.date]; }],
-      ['https://latest.currency-api.pages.dev/v1/currencies/usd.min.json', function (d) { return [d.usd.ils, d.date]; }]
+      ['https://api.frankfurter.dev/v2/rates?base=USD&quotes=ILS&providers=BOI', function (d) { return [d[0].rate, d[0].date]; }, 'השער היציג של בנק ישראל'],
+      ['https://api.frankfurter.dev/v1/latest?base=USD&symbols=ILS', function (d) { return [d.rates.ILS, d.date]; }, 'שער הדולר של הבנק המרכזי האירופי'],
+      ['https://latest.currency-api.pages.dev/v1/currencies/usd.min.json', function (d) { return [d.usd.ils, d.date]; }, 'שער הדולר בשוק']
     ];
     var loadRate = function (i) {
       if (i >= sources.length || !window.fetch) return;
@@ -758,7 +758,7 @@ dialog img { display: block; max-width: 96vw; max-height: 86vh; border-radius: v
         .then(function (d) {
           var got = sources[i][1](d);
           if (!(got[0] > 1 && got[0] < 10) || !/^\d{4}-\d\d-\d\d$/.test(got[1])) throw new Error('rate');
-          rate = { v: got[0], date: got[1], live: true };
+          rate = { v: got[0], date: got[1], name: sources[i][2], live: true };
           paintIls();
         })
         .catch(function () { loadRate(i + 1); })
